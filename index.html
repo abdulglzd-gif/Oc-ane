@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour Océane</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd9e2;--ink:#4a0f2c;--hot:#d91e53;--paper:#fffaf2}
+@media(prefers-color-scheme:dark){:root{--bg:#2a0819;--ink:#ffe3ea;--hot:#ff5c8a;--paper:#43112a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+main{max-width:32rem;margin:auto;padding:2.5rem 1.25rem;text-align:center}
+h1{font-size:clamp(2.5rem,12vw,4.2rem);line-height:1;font-weight:800;margin:.5rem 0 1.5rem}
+h2{font-size:1.8rem;line-height:1.15}
+.coeur{font-size:6rem;display:inline-block;animation:bat 1.1s infinite}
+@keyframes bat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+button{font:800 1.2rem 'Bricolage Grotesque',system-ui,sans-serif;border:3px solid var(--hot);border-radius:99px;padding:.8rem 2rem;cursor:pointer}
+#oui{background:var(--hot);color:var(--paper)}
+#non{background:var(--paper);color:var(--ink);margin-left:.75rem;transition:transform .2s}
+#msg{min-height:3rem;font-weight:800}
+[hidden]{display:none!important}
+.jauge{height:2rem;border:3px solid var(--ink);border-radius:99px;overflow:hidden}
+.jauge i{display:block;height:100%;width:0;background:var(--hot);transition:width 3s}
+#pct{font-size:3rem;font-weight:800;color:var(--hot);margin:.3rem}
+.photo{display:block;width:100%;margin-top:2.5rem;border:10px solid #fff;border-radius:4px;transform:rotate(1.5deg)}
+.lettre{background:var(--paper);padding:1.5rem;border-radius:6px;text-align:left;transform:rotate(-1deg);margin-top:2.5rem}
+.lettre p{font:600 1.5rem/1.35 Caveat,cursive}
+.pluie{position:fixed;top:-3rem;pointer-events:none;animation:tombe 3s linear forwards}
+@keyframes tombe{to{transform:translateY(110vh) rotate(300deg)}}
+</style>
+</head>
+<body>
+<main>
+<section id="question">
+<div class="coeur">❤️</div>
+<h1>Océane, est-ce que tu m’aimes ?</h1>
+<p>Question très officielle de la part d’Abdul. Réfléchis bien.</p>
+<button id="oui">Oui</button><button id="non">Non</button>
+<p id="msg"></p>
+</section>
+<section id="suite" hidden>
+<h1>Je le savais.</h1>
+<p>Analyse de mon amour pour toi en cours…</p>
+<div class="jauge"><i id="barre"></i></div>
+<p id="pct">0 %</p>
+<h2>Ce que l’enquête a révélé</h2>
+<p>Je pense à toi environ 25 heures par jour.<br>Je peux te laisser la dernière frite. Peut-être.<br>Ton sourire répare mes pires journées.<br>Même quand tu as tort, je te trouve mignonne.</p>
+<img class="photo" src="photo.jpg" alt="Abdul et Océane">
+<div class="lettre">
+<p>Océane,</p>
+<p>Blague à part : je t’aime énormément. Avec toi, les moments simples deviennent mes préférés. Je me sens bien, je me sens moi.</p>
+<p>Merci d’être là. J’ai envie de continuer à te faire rire, à prendre soin de toi et à te choisir, chaque jour.</p>
+<p>Abdul, ton amoureux ❤️</p>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const phrases=["Raté.","Tu as glissé, je pense.","Ce bouton est timide.","Erreur 404 : « non » introuvable.","Allez, le oui est juste là."];
+let n=0;
+function fuir(e){e.preventDefault();
+const x=(Math.random()-.5)*180,y=(Math.random()-.5)*160;
+$('non').style.transform=`translate(${x}px,${y}px)`;
+$('msg').textContent=phrases[n++%phrases.length];
+$('oui').style.fontSize=Math.min(1.2+n*.2,2.6)+'rem';}
+['pointerenter','pointerdown','click'].forEach(t=>$('non').addEventListener(t,fuir));
+$('oui').onclick=()=>{
+$('question').hidden=true;$('suite').hidden=false;scrollTo(0,0);
+for(let i=0;i<35;i++){const s=document.createElement('span');s.className='pluie';s.textContent=['❤️','💕','💖'][i%3];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*2+'s';s.style.fontSize=1+Math.random()*2+'rem';document.body.append(s);setTimeout(()=>s.remove(),5500)}
+setTimeout(()=>$('barre').style.width='100%',50);
+let p=0;const t=setInterval(()=>{p+=17;$('pct').textContent=p+' %';if(p>=1000){clearInterval(t);$('pct').textContent='∞ %'}},50);
+};
+</script>
+</body>
+</html>
